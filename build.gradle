@@ -13,8 +13,15 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.testng:testng:7.11.0'
+    implementation 'org.seleniumhq.selenium:selenium-java:4.35.0'
+    implementation 'io.github.bonigarcia:webdrivermanager:6.2.0'
 }
 
 test {
-    useJUnitPlatform()
+    useTestNG()
+    testLogging {
+        showStandardStreams = true
+        events "PASSED", "FAILED", "SKIPPED"
+    }
 }
